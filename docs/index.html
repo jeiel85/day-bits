@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayBits - 1일 1클립 일상 브이로그 다이어리</title>
+    <meta name="description" content="하루에 단 몇 초, 소중한 순간들을 기록하여 한 편의 일기 영화(Vlog)로 만들어주는 일상 다이어리 앱, 데이비츠(DayBits)">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jeiel85.github.io/day-bits/">
+    <meta property="og:title" content="DayBits - 1일 1클립 일상 브이로그 다이어리">
+    <meta property="og:description" content="하루의 조각들을 모아 하나의 영화로 컴파일하는 스마트 일상 비디오 일기">
+    <meta property="og:image" content="images/hero.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="navbar-header" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo-link">
+                <span class="logo-text-gradient">DayBits</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="#features" class="nav-link" id="nav-features-link">Features</a>
+                <a href="#download" class="nav-link" id="nav-download-link">Download</a>
+                <a href="https://github.com/jeiel85/day-bits" class="nav-link github-link" id="nav-github-link" target="_blank">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    하루의 조각들을 엮어 만드는<br>
+                    <span class="text-gradient">나만의 일상 영화</span>
+                </h1>
+                <p class="hero-subtitle">
+                    DayBits는 매일 짧은 비디오 클립들을 기록하고,<br>
+                    지정된 시간에 자동으로 하나의 일기 Vlog로 이어붙여 주는 똑똑한 비디오 다이어리 앱입니다.
+                </p>
+                <div class="hero-actions">
+                    <a href="#download" class="btn btn-primary" id="hero-download-btn">지금 다운로드</a>
+                    <a href="#features" class="btn btn-secondary" id="hero-learn-btn">자세히 보기</a>
+                </div>
+            </div>
+            <div class="hero-graphic">
+                <div class="phone-mockup-wrapper">
+                    <img src="images/hero.png" alt="DayBits App Showcase Mockup" class="phone-img" id="hero-phone-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">주요 기능</h2>
+                <p class="section-subtitle">간편하게 기록하고, 자동으로 영화가 되는 스마트한 라이프 저널링</p>
+            </div>
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="feature-card" id="feature-card-1">
+                    <div class="feature-icon-wrapper">
+                        <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3>1일 1클립 순간 기록</h3>
+                    <p>설정된 제한 시간(예: 3초) 동안만 가볍게 동영상을 녹화합니다. 긴 비디오 촬영의 부담 없이 하루의 하이라이트 순간들을 빠르게 축적해 보세요.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="feature-card" id="feature-card-2">
+                    <div class="feature-icon-wrapper">
+                        <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                    </div>
+                    <h3>자동 비디오 컴파일</h3>
+                    <p>수동으로 영상을 자르고 이어 붙일 필요가 없습니다. 지정한 스케줄 시간이 되면 오늘 찍은 클립들이 시퀀스 순서에 맞게 고화질 MP4 브이로그로 자동 합쳐집니다.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="feature-card" id="feature-card-3">
+                    <div class="feature-icon-wrapper">
+                        <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <h3>로컬 우선 & 개인정보 보호</h3>
+                    <p>촬영된 동영상과 데이터베이스는 외부 서버가 아닌 기기 내부 저장소(Local Space)에만 안전하게 보관됩니다. 인터넷 연결 없이 오프라인에서도 완전하게 동작합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download-section" id="download">
+        <div class="download-container">
+            <div class="download-content">
+                <h2 class="download-title">지금 DayBits와 함께<br>하루를 저장하세요</h2>
+                <p class="download-subtitle">지나치는 아쉬운 순간들, 짧지만 강력한 비디오 조각들로 쌓여 한 달 뒤에는 아름다운 나만의 다큐멘터리가 됩니다.</p>
+                <div class="download-buttons">
+                    <a href="https://github.com/jeiel85/day-bits/releases" class="btn btn-download" id="github-release-download" target="_blank">
+                        <span class="btn-icon">📦</span>
+                        <span class="btn-text">GitHub Releases에서 다운로드</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 DayBits. Developed by Jeiel. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://github.com/jeiel85/day-bits" target="_blank">GitHub Repository</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
