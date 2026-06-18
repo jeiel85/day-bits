@@ -1,14 +1,8 @@
 <ko-KR>
-- DayBits의 첫 번째 릴리즈 버전이 출시되었습니다! 🎉
-- 매일의 소중한 순간들을 3초/5초 짧은 클립으로 간단히 촬영하여 저장해보세요.
-- 지정된 시간에 오늘 수집한 비디오 조각들을 합쳐 하나의 일일 브이로그로 만들어 줍니다.
-- 비디오 클립 순서 조정 및 개별 미리보기 기능이 제공됩니다.
-- 모든 영상과 일기는 기기 내에 로컬로 안전하게 저장됩니다.
+- 버그 수정 및 안정성 향상.
+- 비디오 컴파일 및 미디어 파일 로컬 저장 성능 개선.
 </ko-KR>
 <en-US>
-- The first release of DayBits is here! 🎉
-- Easily capture and save your precious moments in short 3-second/5-second clips.
-- Automatically compiles today's video fragments into a single daily vlog.
-- Supports reordering video clips and previewing individual elements.
-- All media files and journal entries are securely stored locally on your device.
+- Bug fixes and stability improvements.
+- Improved local media storage and video compilation performance.
 </en-US>
