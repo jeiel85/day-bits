@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.os.Environment
 import android.provider.MediaStore
+import android.util.Log
 import java.io.File
 import java.io.FileInputStream
 import java.text.SimpleDateFormat
@@ -11,6 +12,10 @@ import java.util.Date
 import java.util.Locale
 
 class LocalFileManager(private val context: Context) {
+
+    companion object {
+        private const val TAG = "LocalFileManager"
+    }
 
     private val clipsDir = File(context.filesDir, "clips").apply { if (!exists()) mkdirs() }
     private val vlogsDir = File(context.filesDir, "vlogs").apply { if (!exists()) mkdirs() }
@@ -54,9 +59,11 @@ class LocalFileManager(private val context: Context) {
         val videoUri = resolver.insert(collection, videoDetails) ?: return null
 
         return try {
-            resolver.openOutputStream(videoUri)?.use { outStream ->
+            val outStream = resolver.openOutputStream(videoUri)
+                ?: throw java.io.IOException("No output stream for $videoUri")
+            outStream.use { out ->
                 FileInputStream(sourceFile).use { inStream ->
-                    inStream.copyTo(outStream)
+                    inStream.copyTo(out)
                 }
             }
 
@@ -68,7 +75,14 @@ class LocalFileManager(private val context: Context) {
 
             videoUri.toString()
         } catch (e: Exception) {
-            e.printStackTrace()
+            // Remove the half-written / still-pending MediaStore row so a failed export
+            // (e.g. storage full) does not leave a broken or invisible entry in the gallery.
+            Log.e(TAG, "Gallery export failed for $sourcePath", e)
+            try {
+                resolver.delete(videoUri, null, null)
+            } catch (cleanup: Exception) {
+                Log.e(TAG, "Failed to remove incomplete gallery entry $videoUri", cleanup)
+            }
             null
         }
     }

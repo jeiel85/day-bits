@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
 import android.util.Log
+import android.widget.Toast
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -38,6 +39,7 @@ import androidx.navigation.NavController
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
+import com.jeiel85.daybits.domain.usecase.ClipFinalizePolicy
 import com.jeiel85.daybits.ui.viewmodel.VlogViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -179,7 +181,9 @@ fun CameraPreviewContent(
 
     // 녹화 시작 함수
     fun startVideoRecording() {
-        val file = viewModel.generateNewClipFile()
+        // Fix the clip's day at the moment recording starts (see VlogViewModel.generateNewClipFile).
+        val recordDate = viewModel.getTodayDateString()
+        val file = viewModel.generateNewClipFile(recordDate)
         val outputOptions = FileOutputOptions.Builder(file).build()
 
         isRecording = true
@@ -198,18 +202,24 @@ fun CameraPreviewContent(
                         }
                         is VideoRecordEvent.Finalize -> {
                             isRecording = false
-                            if (!recordEvent.hasError()) {
-                                val durationMs = recordEvent.recordingStats.recordedDurationNanos / 1_000_000L
+                            val durationNanos = recordEvent.recordingStats.recordedDurationNanos
+                            if (recordEvent.error == VideoRecordEvent.Finalize.ERROR_INSUFFICIENT_STORAGE) {
+                                Toast.makeText(context, "저장 공간이 부족해 촬영이 중단되었습니다.", Toast.LENGTH_LONG).show()
+                            }
+                            if (ClipFinalizePolicy.shouldKeep(recordEvent.error, file.length(), durationNanos)) {
+                                val durationMs = durationNanos / 1_000_000L
                                 viewModel.saveClip(
+                                    dateStr = recordDate,
                                     filePath = file.absolutePath,
                                     durationMs = durationMs,
-                                    title = "Clip " + viewModel.getTodayDateString()
+                                    title = "Clip $recordDate"
                                 )
-                                Log.d("CameraCaptureScreen", "Recording saved: ${file.absolutePath} ($durationMs ms)")
+                                Log.d("CameraCaptureScreen", "Recording saved: ${file.absolutePath} ($durationMs ms, error=${recordEvent.error})")
                             } else {
-                                activeRecording?.close()
                                 activeRecording = null
-                                Log.e("CameraCaptureScreen", "Recording failed: ${recordEvent.error}")
+                                // Don't leave an unusable partial file behind in the clips folder.
+                                viewModel.deleteOrphanClipFile(file.absolutePath)
+                                Log.e("CameraCaptureScreen", "Recording failed: ${recordEvent.error}", recordEvent.cause)
                             }
                         }
                     }
@@ -217,6 +227,20 @@ fun CameraPreviewContent(
         } catch (e: SecurityException) {
             isRecording = false
             Log.e("CameraCaptureScreen", "Permission lack during recording", e)
+        } catch (e: IllegalStateException) {
+            // Camera not bound yet (binding failed or still in progress) or a recording is
+            // already active: reset the UI instead of crashing the app.
+            isRecording = false
+            Log.e("CameraCaptureScreen", "Cannot start recording", e)
+            Toast.makeText(context, "카메라를 준비하지 못했습니다. 다시 시도해 주세요.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // 화면을 벗어나면(뒤로가기·회전 등) 진행 중인 녹화를 정상 종료해 파일을 마무리한다.
+    DisposableEffect(Unit) {
+        onDispose {
+            activeRecording?.stop()
+            activeRecording = null
         }
     }
 
