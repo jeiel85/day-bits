@@ -13,9 +13,11 @@ import com.jeiel85.daybits.data.storage.LocalFileManager
 import com.jeiel85.daybits.domain.usecase.CreateDailyStoryUseCase
 import com.jeiel85.daybits.domain.usecase.VideoMergeUseCase
 import com.jeiel85.daybits.util.NotificationScheduler
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -87,13 +89,26 @@ class VlogViewModel(application: Application) : AndroidViewModel(application) {
         return SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
     }
 
-    fun generateNewClipFile(): File {
-        return fileManager.generateClipFile(_selectedDate.value)
+    /**
+     * [dateStr] must be the day the clip is actually shot (see [getTodayDateString] at record
+     * start), not the date currently selected in the timeline: a clip recorded now must not be
+     * filed under a past day the user happened to be browsing, nor under "yesterday" when the
+     * app stayed open past midnight.
+     */
+    fun generateNewClipFile(dateStr: String): File {
+        return fileManager.generateClipFile(dateStr)
     }
 
-    fun saveClip(filePath: String, durationMs: Long, title: String? = null) {
+    fun deleteOrphanClipFile(filePath: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            fileManager.deleteFile(filePath)
+        }
+    }
+
+    fun saveClip(dateStr: String, filePath: String, durationMs: Long, title: String? = null) {
+        _selectedDate.value = dateStr
         viewModelScope.launch {
-            val date = _selectedDate.value
+            val date = dateStr
             val currentClips = clipRepository.getClipsForDateSync(date)
             val order = currentClips.size
             val clip = Clip(
@@ -175,7 +190,7 @@ class VlogViewModel(application: Application) : AndroidViewModel(application) {
     fun exportVlogToGallery(filePath: String) {
         viewModelScope.launch {
             val date = _selectedDate.value
-            val result = fileManager.exportToGallery(filePath, date)
+            val result = withContext(Dispatchers.IO) { fileManager.exportToGallery(filePath, date) }
             if (result != null) {
                 _exportStatus.value = "Saved vlog of $date to local Movie library! ?Ž‰"
             } else {
